@@ -7,7 +7,10 @@ import org.junit.jupiter.params.support.ParameterDeclarations
 import java.util.stream.Stream
 
 class HandJokerProvider : ArgumentsProvider {
-    override fun provideArguments(parameters: ParameterDeclarations, context: ExtensionContext): Stream<out Arguments> = Stream.of(
+    override fun provideArguments(
+        parameters: ParameterDeclarations,
+        context: ExtensionContext
+    ): Stream<out Arguments> = Stream.of(
         Arguments.of("QJJQJ", HandType.FIVE_OF_A_KIND),
         Arguments.of("JJKKK", HandType.FIVE_OF_A_KIND),
         Arguments.of("TJJJJ", HandType.FIVE_OF_A_KIND),

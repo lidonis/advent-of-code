@@ -20,7 +20,10 @@ class ConditionRecordTest {
 }
 
 private class ConditionRecordProvider : ArgumentsProvider {
-    override fun provideArguments(parameters: ParameterDeclarations, context: ExtensionContext): Stream<out Arguments> = Stream.of(
+    override fun provideArguments(
+        parameters: ParameterDeclarations,
+        context: ExtensionContext
+    ): Stream<out Arguments> = Stream.of(
         Arguments.of(ConditionRecord.of("# 1"), 1),
         Arguments.of(ConditionRecord.of("# 0"), 0),
         Arguments.of(ConditionRecord.of(". 0"), 1),
