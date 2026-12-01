@@ -31,3 +31,9 @@ detekt {
         "src/test/kotlin",
     )
 }
+
+// detekt 1.23.x (ktlint rules) crashes on context parameters (Kotlin 2.4 syntax).
+// Remove once detekt supports them.
+tasks.withType<io.gitlab.arturbosch.detekt.Detekt>().configureEach {
+    exclude("**/y2022/day21/MonkeyMath.kt")
+}
