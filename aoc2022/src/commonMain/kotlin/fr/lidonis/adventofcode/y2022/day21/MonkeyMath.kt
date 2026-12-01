@@ -31,19 +31,21 @@ class MonkeyMath(lines: List<String>) {
 
     private val root = monkeys[ROOT_NAME] as ComputeMonkey
 
-    fun root() = with(MonkeysContext(monkeys)) { root.yell() }
+    fun root() = context(MonkeysContext(monkeys)) { root.yell() }
 
     fun human(): Long {
-        return with(MonkeysContext(monkeys)) {
+        return context(MonkeysContext(monkeys)) {
             val bigIntegerFunctionSpace: ListRationalFunctionSpace<BigInteger, Ring<BigInteger>> =
                 JBigIntegerField.listRationalFunctionSpace
-            with(bigIntegerFunctionSpace) {
-                val left = root.monkey1().rationalFunctions()
-                val right = root.monkey2().rationalFunctions()
+            context(bigIntegerFunctionSpace) {
+                with(bigIntegerFunctionSpace) {
+                    val left = root.monkey1().rationalFunctions()
+                    val right = root.monkey2().rationalFunctions()
 
-                val equationXEqualZero = left.numerator * right.denominator - right.numerator * left.denominator
+                    val equationXEqualZero = left.numerator * right.denominator - right.numerator * left.denominator
 
-                -equationXEqualZero.coefficients[0] / equationXEqualZero.coefficients[1]
+                    -equationXEqualZero.coefficients[0] / equationXEqualZero.coefficients[1]
+                }
             }
         }.toLong()
     }
@@ -56,10 +58,10 @@ private class MonkeysContext(
 private sealed interface Monkey {
     val name: String
 
-    context(MonkeysContext)
+    context(_: MonkeysContext)
     fun yell(): Long
 
-    context(ListRationalFunctionSpace<BigInteger, Ring<BigInteger>>, MonkeysContext)
+    context(_: ListRationalFunctionSpace<BigInteger, Ring<BigInteger>>, _: MonkeysContext)
     fun rationalFunctions(): ListRationalFunction<BigInteger>
 }
 
@@ -67,10 +69,10 @@ private open class NumberMonkey(
     override val name: String,
     val number: Long
 ) : Monkey {
-    context(MonkeysContext)
+    context(_: MonkeysContext)
     override fun yell() = number
 
-    context(ListRationalFunctionSpace<BigInteger, Ring<BigInteger>>, MonkeysContext)
+    context(_: ListRationalFunctionSpace<BigInteger, Ring<BigInteger>>, _: MonkeysContext)
     override fun rationalFunctions() =
         ListRationalFunction(listOf(number.toBigInteger()))
 }
@@ -80,11 +82,11 @@ private open class ComputeMonkey(
     operation: String
 ) : Monkey {
 
-    context(MonkeysContext)
-    fun monkey1(): Monkey = monkeys[monkey1Name]!!
+    context(ctx: MonkeysContext)
+    fun monkey1(): Monkey = ctx.monkeys[monkey1Name]!!
 
-    context(MonkeysContext)
-    fun monkey2(): Monkey = monkeys[monkey2Name]!!
+    context(ctx: MonkeysContext)
+    fun monkey2(): Monkey = ctx.monkeys[monkey2Name]!!
 
     private val split = operation.split(" ")
 
@@ -92,7 +94,7 @@ private open class ComputeMonkey(
     val operator = split[1].first()
     private val monkey2Name = split[2]
 
-    context(MonkeysContext)
+    context(_: MonkeysContext)
     override fun yell() =
         operation(monkey1().yell(), monkey2().yell())
 
@@ -104,25 +106,27 @@ private open class ComputeMonkey(
         else -> error("wrong operation")
     }
 
-    context(ListRationalFunctionSpace<BigInteger, Ring<BigInteger>>, MonkeysContext)
+    context(_: ListRationalFunctionSpace<BigInteger, Ring<BigInteger>>, _: MonkeysContext)
     override fun rationalFunctions() =
         operation(monkey1().rationalFunctions(), monkey2().rationalFunctions())
 
-    context(ListRationalFunctionSpace<BigInteger, Ring<BigInteger>>)
+    context(space: ListRationalFunctionSpace<BigInteger, Ring<BigInteger>>)
     private fun operation(
         monkeyFunction1: ListRationalFunction<BigInteger>,
         monkeyFunction2: ListRationalFunction<BigInteger>
-    ) = when (operator) {
-        '+' -> monkeyFunction1 + monkeyFunction2
-        '-' -> monkeyFunction1 - monkeyFunction2
-        '*' -> monkeyFunction1 * monkeyFunction2
-        '/' -> monkeyFunction1 / monkeyFunction2
-        else -> error("wrong operation")
+    ) = with(space) {
+        when (operator) {
+            '+' -> monkeyFunction1 + monkeyFunction2
+            '-' -> monkeyFunction1 - monkeyFunction2
+            '*' -> monkeyFunction1 * monkeyFunction2
+            '/' -> monkeyFunction1 / monkeyFunction2
+            else -> error("wrong operation")
+        }
     }
 }
 
 private class Human(number: Long) : NumberMonkey(HUMAN_NAME, number) {
-    context(ListRationalFunctionSpace<BigInteger, Ring<BigInteger>>, MonkeysContext)
+    context(space: ListRationalFunctionSpace<BigInteger, Ring<BigInteger>>, _: MonkeysContext)
     override fun rationalFunctions() =
-        ListRationalFunction(listOf(ring.zero, ring.one))
+        ListRationalFunction(listOf(space.ring.zero, space.ring.one))
 }
