@@ -72,9 +72,9 @@ private open class NumberMonkey(
     context(_: MonkeysContext)
     override fun yell() = number
 
-    context(_: ListRationalFunctionSpace<BigInteger, Ring<BigInteger>>, _: MonkeysContext)
+    context(space: ListRationalFunctionSpace<BigInteger, Ring<BigInteger>>, _: MonkeysContext)
     override fun rationalFunctions() =
-        ListRationalFunction(listOf(number.toBigInteger()))
+        with(space) { ListRationalFunction(listOf(number.toBigInteger())) }
 }
 
 private open class ComputeMonkey(
@@ -128,5 +128,5 @@ private open class ComputeMonkey(
 private class Human(number: Long) : NumberMonkey(HUMAN_NAME, number) {
     context(space: ListRationalFunctionSpace<BigInteger, Ring<BigInteger>>, _: MonkeysContext)
     override fun rationalFunctions() =
-        ListRationalFunction(listOf(space.ring.zero, space.ring.one))
+        with(space) { ListRationalFunction(listOf(ring.zero, ring.one)) }
 }
