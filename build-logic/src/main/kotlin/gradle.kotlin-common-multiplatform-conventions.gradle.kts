@@ -1,5 +1,4 @@
 import org.gradle.accessors.dm.LibrariesForLibs
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 val libs = the<LibrariesForLibs>()
 
@@ -26,13 +25,6 @@ kotlin {
             runtimeOnly("org.junit.platform:junit-platform-launcher")
             runtimeOnly(libs.junit.engine)
         }
-    }
-}
-
-tasks.withType<KotlinCompile>().configureEach {
-    compilerOptions {
-        freeCompilerArgs.add("-Xcontext-receivers")
-        freeCompilerArgs.add("-Xwhen-guards")
     }
 }
 

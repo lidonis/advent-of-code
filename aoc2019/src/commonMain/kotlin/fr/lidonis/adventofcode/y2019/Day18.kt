@@ -29,7 +29,9 @@ class Day18(input: String) {
                     vaultMap[position] = tile
                     if (tile is Key) {
                         keys.add(tile)
-                    } else if (tile is Entrance) entrances.add(position)
+                    } else if (tile is Entrance) {
+                        entrances.add(position)
+                    }
                 }
             }
     }

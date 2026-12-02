@@ -1,7 +1,7 @@
 [versions]
 jdk = "21"
-kotlin = "2.3.10"
-detekt = "1.23.8"
+kotlin = "2.4.10"
+detekt = "2.0.0-alpha.7"
 graalvm = "22.3.3"
 junit = "5.12.2"
 
@@ -11,7 +11,7 @@ graalvm = "com.palantir.graal:0.12.0"
 jmh = "me.champeau.jmh:0.7.3"
 
 [libraries]
-detekt-gradle-plugin = { module = "io.gitlab.arturbosch.detekt:io.gitlab.arturbosch.detekt.gradle.plugin", version.ref = "detekt" }
+detekt-gradle-plugin = { module = "dev.detekt:dev.detekt.gradle.plugin", version.ref = "detekt" }
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
 kotlinx-coroutines = "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2"
@@ -27,9 +27,8 @@ assertj = "org.assertj:assertj-core:3.27.3"
 mockk = "io.mockk:mockk:1.14.11"
 
 ### Detekt
-detekt-cli = { module = "io.gitlab.arturbosch.detekt:detekt-cli", version.ref = "detekt" }
-detekt-formatting = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detekt" }
+detekt-ktlint = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version.ref = "detekt" }
 
 [bundles]
-detekt = ["detekt-cli", "detekt-formatting"]
+detekt = ["detekt-ktlint"]
 junit = ["junit", "junit-params"]

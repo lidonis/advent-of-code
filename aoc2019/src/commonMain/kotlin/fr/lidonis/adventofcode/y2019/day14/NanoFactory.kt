@@ -61,7 +61,8 @@ class NanoFactory(input: String) {
 
     private fun findReaction(name: String) =
         reactions.firstOrNull { it.product.name == name } ?: Reaction(
-            listOf(Chemical(1, name)), (Chemical(1, name))
+            listOf(Chemical(1, name)),
+            (Chemical(1, name))
         )
 
     data class Reaction(val reagents: List<Chemical>, val product: Chemical)
