@@ -3,7 +3,7 @@ jdk = "21"
 kotlin = "2.4.10"
 detekt = "2.0.0-alpha.7"
 graalvm = "22.3.3"
-junit = "5.12.2"
+junit = "6.1.3"
 
 [plugins]
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
