@@ -1,6 +1,6 @@
 plugins {
     id("gradle.kotlin-application-jvm-conventions")
-    id("org.graalvm.buildtools.native") version "0.10.6"
+    id("org.graalvm.buildtools.native") version "1.1.20"
 }
 
 group = "fr.lidonis.adventofcode"
